@@ -355,6 +355,7 @@ export default {
     },
     calculateDeliveryCostForWeight(weight) {
       if (!weight || weight <= 0) return 0;
+      weight = Math.ceil(weight); // billable weight rounds up to whole kg
       let rate = 16;
       if (weight >= 1000) {
         rate = 11;
