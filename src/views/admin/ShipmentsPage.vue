@@ -19,7 +19,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
         <input v-model="search" type="text" placeholder="Поиск по трек-номеру, имени или ID клиента (CX66-...)"
-          class="input-field pl-9 w-64" @keyup.enter="loadParcels" />
+          class="input-field pl-9 w-64 sm:w-96" @keyup.enter="loadParcels" />
       </div>
 
       <select v-model="statusFilter" class="input-field w-40" @change="loadParcels">
