@@ -168,6 +168,7 @@ export const awbAPI = {
   getOne: (id) => api.get(`/airwaybills/${id}`),
   create: (data) => api.post('/airwaybills', data),
   update: (id, data) => api.put(`/airwaybills/${id}`, data),
+  delete: (id) => api.delete(`/airwaybills/${id}`),
   updateStatus: (id, status) => api.put(`/airwaybills/${id}/status`, { status }),
   assignParcel: (awbId, parcelId) => api.post(`/airwaybills/${awbId}/parcels`, { parcel_id: parcelId }),
   removeParcel: (awbId, parcelId) => api.delete(`/airwaybills/${awbId}/parcels/${parcelId}`)
