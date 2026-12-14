@@ -355,7 +355,8 @@ export default {
     },
     calculateDeliveryCostForWeight(weight) {
       if (!weight || weight <= 0) return 0;
-      weight = Math.ceil(weight); // billable weight rounds up to whole kg
+      weight = parseFloat(weight);
+      if (weight < 1) weight = 1; // under 1 kg is billed as 1 kg; above that - exact weight
       let rate = 16;
       if (weight >= 1000) {
         rate = 11;

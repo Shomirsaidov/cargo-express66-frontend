@@ -58,7 +58,7 @@
               <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">кг</span>
             </div>
             <p class="text-[10px] text-gray-400 mt-1 leading-relaxed">
-              * Вес округляется в большую сторону до целого килограмма: даже если посылка весит меньше 1 кг, она считается как 1 кг (например, 0.3 кг → 1 кг, 1.2 кг → 2 кг).
+              * Вес до 1 кг округляется до 1 кг (например, 0.3 кг → 1 кг). Вес от 1 кг и выше считается по фактическому весу (например, 2.55 кг × тариф).
             </p>
           </div>
 
@@ -322,7 +322,8 @@ export default {
     },
 
     calculateLocally() {
-      const weightVal = Math.ceil(parseFloat(this.form.weight || 0))
+      const rawWeight = parseFloat(this.form.weight || 0)
+      const weightVal = rawWeight > 0 && rawWeight < 1 ? 1 : rawWeight
       let baseCost = 0
 
       const techRates = {

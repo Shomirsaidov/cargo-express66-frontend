@@ -561,8 +561,9 @@ export default {
       return sum;
     },
     deliveryCost() {
-      const weight = parseFloat(this.form.weight) || 0;
+      let weight = parseFloat(this.form.weight) || 0;
       if (!weight || weight <= 0) return 0;
+      if (weight < 1) weight = 1; // under 1 kg is billed as 1 kg
       let rate = 16;
       if (weight >= 1000) {
         rate = 11;
