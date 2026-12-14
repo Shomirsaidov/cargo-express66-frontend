@@ -19,17 +19,17 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
         <input v-model="search" type="text" placeholder="Поиск по трек-номеру, имени или ID клиента (CX66-...)"
-          class="input-field pl-9 w-64 sm:w-96" @keyup.enter="loadParcels" />
+          class="input-field pl-9 w-64 sm:w-96" @keyup.enter="applyFilters" />
       </div>
 
-      <select v-model="statusFilter" class="input-field w-40" @change="loadParcels">
+      <select v-model="statusFilter" class="input-field w-40" @change="applyFilters">
         <option value="">Все статусы</option>
         <option v-for="(label, key) in statuses" :key="key" :value="key">
           {{ label }}
         </option>
       </select>
 
-      <select v-model="warehouseFilter" class="input-field w-44" @change="loadParcels">
+      <select v-model="warehouseFilter" class="input-field w-44" @change="applyFilters">
         <option value="">Все склады</option>
         <option v-for="w in warehouses" :key="w.id" :value="w.id">
           {{ w.name }} ({{ w.country }})
@@ -134,11 +134,19 @@
     <!-- Pagination -->
     <div v-if="pagination.total > pagination.limit" class="flex justify-between items-center mt-4">
       <span class="text-xs text-gray-500">Показано {{ parcels.length }} из {{ pagination.total }}</span>
-      <div class="flex gap-2">
+      <div class="flex gap-1 flex-wrap justify-end">
         <button @click="changePage(pagination.page - 1)" :disabled="pagination.page === 1" class="btn btn-ghost border border-gray-200 btn-sm">
           Назад
         </button>
-        <button @click="changePage(pagination.page + 1)" :disabled="parcels.length < pagination.limit" class="btn btn-ghost border border-gray-200 btn-sm">
+        <template v-for="(item, i) in pageItems" :key="i">
+          <span v-if="item === '...'" class="px-2 py-1 text-gray-400 text-sm select-none">…</span>
+          <button v-else @click="changePage(item)"
+            :class="item === pagination.page ? 'btn btn-primary btn-sm' : 'btn btn-ghost border border-gray-200 btn-sm'"
+            class="min-w-[2rem]">
+            {{ item }}
+          </button>
+        </template>
+        <button @click="changePage(pagination.page + 1)" :disabled="pagination.page >= totalPages" class="btn btn-ghost border border-gray-200 btn-sm">
           Вперед
         </button>
       </div>
@@ -513,6 +521,24 @@ export default {
   },
 
   computed: {
+    totalPages() {
+      return Math.max(1, Math.ceil(this.pagination.total / this.pagination.limit))
+    },
+    pageItems() {
+      const total = this.totalPages
+      const cur = this.pagination.page
+      if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+      const pages = new Set([1, total, cur, cur - 1, cur + 1])
+      if (cur <= 3) { pages.add(2); pages.add(3); pages.add(4) }
+      if (cur >= total - 2) { pages.add(total - 1); pages.add(total - 2); pages.add(total - 3) }
+      const sorted = [...pages].filter(n => n >= 1 && n <= total).sort((x, y) => x - y)
+      const out = []
+      sorted.forEach((n, i) => {
+        if (i > 0 && n - sorted[i - 1] > 1) out.push('...')
+        out.push(n)
+      })
+      return out
+    },
     isInsuranceSelected() {
       const insuranceService = this.availableServices.find(s => s.name.toLowerCase().includes('insurance'));
       return insuranceService && this.form.additional_services.includes(insuranceService.id);
@@ -600,6 +626,11 @@ export default {
       } catch (e) {
         console.error(e)
       }
+    },
+
+    applyFilters() {
+      this.pagination.page = 1
+      this.loadParcels()
     },
 
     changePage(p) {
