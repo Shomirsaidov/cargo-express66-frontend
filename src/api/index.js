@@ -105,7 +105,7 @@ export const parcelsAPI = {
 
 // Tracking numbers endpoints
 export const trackingAPI = {
-  getAll: () => api.get('/tracking'),
+  getAll: (params = {}) => api.get('/tracking', { params: { limit: 1000, ...params } }),
   create: (data) => api.post('/tracking', data),
   update: (id, data) => api.put(`/tracking/${id}`, data),
   delete: (id) => api.delete(`/tracking/${id}`)

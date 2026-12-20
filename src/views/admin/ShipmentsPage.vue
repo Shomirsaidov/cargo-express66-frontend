@@ -152,6 +152,17 @@
       </div>
     </div>
 
+    <!-- Toast -->
+    <Teleport to="body">
+      <transition name="fade">
+        <div v-if="toast.message"
+          class="fixed top-4 right-4 z-[60] px-4 py-3 rounded-lg shadow-lg text-sm font-medium border"
+          :class="toast.type === 'error' ? 'bg-red-50 border-red-200 text-red-700' : 'bg-green-50 border-green-200 text-green-700'">
+          {{ toast.message }}
+        </div>
+      </transition>
+    </Teleport>
+
     <!-- Edit/Create Modal -->
     <Teleport to="body">
       <transition name="fade">
@@ -454,6 +465,8 @@ export default {
       editingParcel: null,
 
       isNoTrack: false,
+      toast: { message: '', type: 'success' },
+      toastTimer: null,
       showPrintLabelModal: false,
       printLabelData: {
         tracking_number: '',
@@ -589,6 +602,12 @@ export default {
       return name;
     },
 
+    showToast(message, type = 'success') {
+      clearTimeout(this.toastTimer)
+      this.toast = { message, type }
+      this.toastTimer = setTimeout(() => { this.toast = { message: '', type: 'success' } }, 3000)
+    },
+
     formatDate(d) {
       if (!d) return '—'
       return new Date(d).toLocaleDateString('ru-RU')
@@ -640,6 +659,7 @@ export default {
     },
 
     openCreateModal(isNoTrack = false) {
+      this.showPrintLabelModal = false
       this.isEdit = false
       this.isNoTrack = isNoTrack
       this.editingId = null
@@ -666,6 +686,7 @@ export default {
     },
 
     openEditModal(p) {
+      this.showPrintLabelModal = false
       this.isEdit = true
       this.isNoTrack = false
       this.editingId = p.id
@@ -674,7 +695,9 @@ export default {
       this.customerQuery = ''
       this.customerResults = []
       
-      const selectedServices = p.parcel_services ? p.parcel_services.map(ps => ps.service_id) : [];
+      const selectedServices = p.parcel_services
+        ? p.parcel_services.map(ps => ps.service_id || ps.additional_services?.id).filter(Boolean)
+        : [];
 
       this.form = {
         tracking_number: p.tracking_number,
@@ -852,7 +875,7 @@ export default {
           this.form.product_description = p.product_description || ''
           this.form.product_link = p.product_link || ''
           if (p.parcel_services) {
-            this.form.additional_services = p.parcel_services.map(ps => ps.service_id)
+            this.form.additional_services = p.parcel_services.map(ps => ps.service_id || ps.additional_services?.id).filter(Boolean)
           }
         } else if (data && data.customer) {
           // Fallback simple link
@@ -919,7 +942,7 @@ export default {
           savedParcel = r.data.data || r.data
         }
 
-        alert('Успешно сохранено!')
+        this.showToast('Успешно сохранено!')
         this.showModal = false
         this.loadParcels()
 
@@ -927,7 +950,7 @@ export default {
           this.openPrintLabel(savedParcel)
         }
       } catch (e) {
-        alert(e.response?.data?.error || 'Ошибка при сохранении')
+        this.showToast(e.response?.data?.error || 'Ошибка при сохранении', 'error')
       } finally {
         this.saving = false
       }
@@ -937,13 +960,17 @@ export default {
       if (confirm(`Удалить отправление ${p.tracking_number}?`)) {
         try {
           await parcelsAPI.delete(p.id)
-          alert('Отправление удалено')
+          this.showToast('Отправление удалено')
           this.loadParcels()
         } catch (e) {
-          alert('Ошибка удаления')
+          this.showToast('Ошибка удаления', 'error')
         }
       }
     }
+  },
+
+  beforeUnmount() {
+    clearTimeout(this.toastTimer)
   },
 
   async mounted() {

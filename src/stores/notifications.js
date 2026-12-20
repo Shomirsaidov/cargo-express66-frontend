@@ -23,7 +23,7 @@ export const useNotificationsStore = defineStore('notifications', {
     async fetchNotifications(params = {}) {
       this.loading = true
       try {
-        const response = await notificationsAPI.getAll(params)
+        const response = await notificationsAPI.getAll({ limit: 1000, ...params })
         const data = response.data?.data || response.data
         this.notifications = Array.isArray(data) ? data : []
         return this.notifications
