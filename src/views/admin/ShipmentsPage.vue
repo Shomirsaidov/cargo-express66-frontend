@@ -176,7 +176,7 @@
                   <div>
                     <label class="form-label">Трек-номер:</label>
                     <input v-if="isNoTrack" type="text" disabled class="input-field bg-gray-50 text-gray-400 font-mono" value="RND (Автогенерация)" />
-                    <input v-else v-model="form.tracking_number" type="text" required class="input-field" :disabled="isEdit"
+                    <input v-else v-model="form.tracking_number" type="text" required class="input-field font-mono"
                       @keydown.enter.prevent.stop="lookupTrackingNumber" @change="lookupTrackingNumber" />
                   </div>
 
@@ -911,8 +911,14 @@ export default {
           this.form.status = 'received_at_warehouse'
         }
 
+        const trackingNumber = String(this.form.tracking_number || '').trim()
+        if (!trackingNumber) {
+          this.showToast('Введите трек-номер', 'error')
+          return
+        }
+
         const payload = {
-          tracking_number: this.form.tracking_number,
+          tracking_number: trackingNumber,
           warehouse_id: this.form.warehouse_id,
           customer_id: this.selectedCustomer?.id || null,
           weight: this.form.weight ? parseFloat(this.form.weight) : null,
