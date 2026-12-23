@@ -53,6 +53,8 @@
       </form>
     </div>
 
+    <DushanbeReceivedReport allow-awb />
+
     <!-- Quick Stats Summary Card -->
     <div class="card p-6">
       <h3 class="font-bold text-sm text-gray-800 mb-3">📈 Краткий аудит (за выбранный период)</h3>
@@ -79,9 +81,12 @@
 
 <script>
 import { reportsAPI } from '@/api/index.js'
+import DushanbeReceivedReport from '@/components/reports/DushanbeReceivedReport.vue'
 
 export default {
   name: 'AdminReportsPage',
+
+  components: { DushanbeReceivedReport },
 
   data() {
     return {

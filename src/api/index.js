@@ -179,7 +179,9 @@ export const awbAPI = {
 export const reportsAPI = {
   generate: (params) => api.get('/reports/weekly', { params, responseType: 'blob' }),
   getStats: (params) => api.get('/reports/weekly', { params }), // Weekly report has stats metadata
-  generateAwb: (awbId, params) => api.get(`/reports/awb/${awbId}`, { params, responseType: 'blob' })
+  generateAwb: (awbId, params) => api.get(`/reports/awb/${awbId}`, { params, responseType: 'blob' }),
+  dushanbeReceived: (params) => api.get('/reports/dushanbe-received', { params }),
+  downloadDushanbeReceived: (params) => api.get('/reports/dushanbe-received', { params, responseType: 'blob' })
 }
 
 // CMS endpoints

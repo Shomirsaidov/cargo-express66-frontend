@@ -244,6 +244,8 @@
       </div>
     </div>
 
+    <DushanbeReceivedReport />
+
     <!-- Toast -->
     <Teleport to="body">
       <transition name="fade">
@@ -260,6 +262,7 @@
 <script>
 import { parcelsAPI } from '@/api/index.js'
 import StatusBadge from '@/components/common/StatusBadge.vue'
+import DushanbeReceivedReport from '@/components/reports/DushanbeReceivedReport.vue'
 
 const SESSION_KEY = 'ce66_sorting_session'
 const AUTO_ARRIVE_KEY = 'ce66_sorting_auto_arrive'
@@ -271,7 +274,7 @@ const PRE_ARRIVAL = ['awaiting_arrival', 'received_at_warehouse', 'processing', 
 export default {
   name: 'SortingPage',
 
-  components: { StatusBadge },
+  components: { StatusBadge, DushanbeReceivedReport },
 
   data() {
     return {
