@@ -18,6 +18,7 @@
         <option value="">Все роли</option>
         <option value="customer">Клиент</option>
         <option value="warehouse_employee">Склад</option>
+        <option value="dushanbe_operator">Склад Душанбе</option>
         <option value="admin">Admin</option>
       </select>
       <select v-model="activeFilter" class="input-field w-32">
@@ -68,6 +69,7 @@
                 :class="{
                   'bg-purple-100 text-purple-700': user.role === 'admin',
                   'bg-blue-100 text-blue-700': user.role === 'warehouse_employee',
+                  'bg-teal-100 text-teal-700': user.role === 'dushanbe_operator',
                   'bg-gray-100 text-gray-600': user.role === 'customer'
                 }">
                 {{ user.role }}
@@ -178,6 +180,7 @@
                   <select v-model="editForm.role" class="input-field">
                     <option value="customer">Клиент</option>
                     <option value="warehouse_employee">Сотрудник склада</option>
+                    <option value="dushanbe_operator">Сотрудник склада (Душанбе)</option>
                     <option value="admin">Администратор</option>
                   </select>
                 </div>

@@ -96,6 +96,7 @@ export const parcelsAPI = {
   getAll: (params) => api.get('/parcels', { params }),
   getOne: (id) => api.get(`/parcels/${id}`),
   getByTracking: (trackingNumber) => api.get(`/parcels/track/${trackingNumber}`),
+  lookup: (trackingNumber) => api.get(`/parcels/lookup/${encodeURIComponent(trackingNumber)}`),
   update: (id, data) => api.put(`/parcels/${id}`, data),
   create: (data) => api.post('/parcels', data),
   delete: (id) => api.delete(`/parcels/${id}`),

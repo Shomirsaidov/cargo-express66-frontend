@@ -143,6 +143,8 @@ export default {
         this.$router.push('/admin/dashboard')
       } else if (role === 'warehouse_employee') {
         this.$router.push('/warehouse/scanner')
+      } else if (role === 'dushanbe_operator') {
+        this.$router.push('/sorting')
       } else {
         this.$router.push('/dashboard')
       }

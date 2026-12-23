@@ -13,6 +13,7 @@ export const useAuthStore = defineStore('auth', {
     isLoggedIn: (state) => !!state.token && !!state.user,
     isAdmin: (state) => state.user?.role === 'admin',
     isWarehouse: (state) => state.user?.role === 'warehouse_employee',
+    isDushanbeOperator: (state) => state.user?.role === 'dushanbe_operator',
     isClient: (state) => state.user?.role === 'customer',
     currentUser: (state) => state.user
   },

@@ -45,11 +45,15 @@ const AdminSiteContent = () => import('@/views/admin/SiteContentPage.vue')
 const WarehouseScanner = () => import('@/views/warehouse/ScannerPage.vue')
 const WarehouseParcels = () => import('@/views/warehouse/ParcelsPage.vue')
 
+// Dushanbe sorting views
+const SortingPage = () => import('@/views/sorting/SortingPage.vue')
+
 // Layouts
 const PublicLayout = () => import('@/layouts/PublicLayout.vue')
 const ClientLayout = () => import('@/layouts/ClientLayout.vue')
 const AdminLayout = () => import('@/layouts/AdminLayout.vue')
 const WarehouseLayout = () => import('@/layouts/WarehouseLayout.vue')
+const SortingLayout = () => import('@/layouts/SortingLayout.vue')
 
 const routes = [
   // Public routes
@@ -109,7 +113,8 @@ const routes = [
       { path: 'reports', name: 'admin-reports', component: AdminReports },
       { path: 'settings', name: 'admin-settings', component: AdminSettings },
       { path: 'content', name: 'admin-content', component: AdminContent },
-      { path: 'site-content', name: 'admin-site-content', component: AdminSiteContent }
+      { path: 'site-content', name: 'admin-site-content', component: AdminSiteContent },
+      { path: 'sorting', name: 'admin-sorting', component: SortingPage }
     ]
   },
 
@@ -122,6 +127,16 @@ const routes = [
       { path: '', redirect: '/warehouse/scanner' },
       { path: 'scanner', name: 'warehouse-scanner', component: WarehouseScanner },
       { path: 'parcels', name: 'warehouse-parcels', component: WarehouseParcels }
+    ]
+  },
+
+  // Dushanbe sorting routes
+  {
+    path: '/sorting',
+    component: SortingLayout,
+    meta: { requiresAuth: true, role: 'dushanbe_operator' },
+    children: [
+      { path: '', name: 'sorting', component: SortingPage }
     ]
   },
 
@@ -149,6 +164,7 @@ router.beforeEach((to, from, next) => {
     const role = authStore.user?.role
     if (role === 'admin') return next('/admin/dashboard')
     if (role === 'warehouse_employee') return next('/warehouse/scanner')
+    if (role === 'dushanbe_operator') return next('/sorting')
     return next('/dashboard')
   }
 
@@ -163,6 +179,7 @@ router.beforeEach((to, from, next) => {
       const role = authStore.user?.role
       if (role === 'admin') return next('/admin/dashboard')
       if (role === 'warehouse_employee') return next('/warehouse/scanner')
+      if (role === 'dushanbe_operator') return next('/sorting')
       if (role === 'customer') return next('/dashboard')
       
       // Fallback for invalid/missing role: clear session and send to login
